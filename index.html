@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matcha Order Form</title>
+    <style>
+        :root { --primary-color: #4CAF50; --bg-color: #f4f9f4; --text-color: #333; }
+        body { 
+            font-family: 'Segoe UI', sans-serif; 
+            background-color: var(--bg-color); 
+            color: var(--text-color); 
+            display: flex; 
+            justify-content: center; 
+            padding: 20px; 
+            margin: 0; 
+        }
+        .order-container { 
+            background-color: #fff; 
+            padding: 30px; 
+            border-radius: 12px; 
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1); 
+            width: 100%; 
+            max-width: 550px; 
+            box-sizing: border-box;
+        }
+        h2 { text-align: center; color: var(--primary-color); margin-bottom: 25px; }
+        
+        .form-row { display: flex; gap: 15px; margin-bottom: 20px; }
+        .form-row .form-group { flex: 1; margin-bottom: 0; }
+        .form-group { margin-bottom: 20px; }
+        
+        .category-title { display: block; font-weight: bold; margin-bottom: 10px; border-bottom: 2px solid #e0e0e0; padding-bottom: 5px; }
+        .options { display: flex; flex-wrap: wrap; gap: 15px; }
+        .options label { cursor: pointer; display: flex; align-items: center; gap: 5px; padding: 5px 0; }
+        
+        .input-text { width: 100%; padding: 12px 10px; border: 1px solid #ccc; border-radius: 5px; box-sizing: border-box; font-family: inherit; font-size: 1em; }
+        
+        .total-section { background-color: #e8f5e9; padding: 15px; border-radius: 8px; text-align: center; font-size: 1.2em; font-weight: bold; color: #2e7d32; margin-bottom: 20px; border: 1px dashed var(--primary-color); }
+        
+        button { width: 100%; padding: 15px; background-color: var(--primary-color); color: white; border: none; border-radius: 8px; font-size: 1.1em; font-weight: bold; cursor: pointer; transition: 0.3s; }
+        button:hover { background-color: #45a049; }
+
+        /* TỐI ƯU GIAO DIỆN CHO ĐIỆN THOẠI (RESPONSIVE) */
+        @media (max-width: 600px) {
+            body {
+                padding: 10px;
+            }
+            .order-container {
+                padding: 20px 15px;
+            }
+            .form-row {
+                flex-direction: column; /* Chuyển Tên và SĐT thành xếp dọc */
+                gap: 15px;
+            }
+            .options {
+                gap: 10px;
+            }
+            .options label {
+                width: 100%; /* Giúp các nút chọn trải rộng, dễ bấm trên màn hình cảm ứng */
+                padding: 8px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="order-container">
+    <h2>🍵 Đặt Matcha Của Bạn 🍵</h2>
+    <form action="https://formspree.io/f/maqrnwdj" method="POST" id="matchaForm">
+        
+        <!-- Nhóm Tên và Số điện thoại -->
+        <div class="form-row">
+            <div class="form-group">
+                <label class="category-title">Tên / Số bàn:</label>
+                <input type="text" name="KhachHang" class="input-text" placeholder="Nhập tên..." required>
+            </div>
+            <div class="form-group">
+                <label class="category-title">Số điện thoại:</label>
+                <input type="tel" name="SoDienThoai" class="input-text" placeholder="Nhập số..." required>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label class="category-title">Bột matcha:</label>
+            <div class="options">
+                <label><input type="radio" name="BotMatcha" value="Haru (+10k)" data-price="10000" required> Haru (+10k)</label>
+                <label><input type="radio" name="BotMatcha" value="Matcha Đài (+5k)" data-price="5000"> Matcha Đài (+5k)</label>
+                <label><input type="radio" name="BotMatcha" value="MK4 (+20k)" data-price="20000"> MK4 (+20k)</label>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label class="category-title">Sữa:</label>
+            <div class="options">
+                <label><input type="radio" name="Sua" value="Oatside (+15k)" data-price="15000" required> Oatside (+15k)</label>
+                <label><input type="radio" name="Sua" value="Meji (+10k)" data-price="10000"> Meji (+10k)</label>
+                <label><input type="radio" name="Sua" value="Long Thành (+7k)" data-price="7000"> Long Thành (+7k)</label>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label class="category-title">Độ béo:</label>
+            <div class="options">
+                <label><input type="radio" name="DoBeo" value="Béo" required> Béo</label>
+                <label><input type="radio" name="DoBeo" value="Béo vừa"> Béo vừa</label>
+                <label><input type="radio" name="DoBeo" value="Béo ít"> Béo ít</label>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label class="category-title">Độ ngọt:</label>
+            <div class="options">
+                <label><input type="radio" name="DoNgot" value="Ngọt" required> Ngọt</label>
+                <label><input type="radio" name="DoNgot" value="Ngọt vừa"> Ngọt vừa</label>
+                <label><input type="radio" name="DoNgot" value="Ngọt ít"> Ngọt ít</label>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label class="category-title">Đá:</label>
+            <div class="options">
+                <label><input type="radio" name="Da" value="Đá nhiều" required> Đá nhiều</label>
+                <label><input type="radio" name="Da" value="Đá ít"> Đá ít</label>
+                <label><input type="radio" name="Da" value="Không đá"> Không đá</label>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label class="category-title">Hình thức (Đóng gói):</label>
+            <div class="options">
+                <label><input type="radio" name="HinhThuc" value="Dùng tại bàn" data-price="0" required> Dùng tại bàn</label>
+                <label><input type="radio" name="HinhThuc" value="Mang về (+4k)" data-price="4000"> Mang về (Đóng gói +4k)</label>
+            </div>
+        </div>
+
+        <!-- Khu vực hiển thị tổng tiền -->
+        <div class="total-section">
+            Tổng cộng: <span id="displayTotal">0</span> VNĐ
+        </div>
+        
+        <!-- Trường ẩn để gửi Tổng tiền về Email Formspree -->
+        <input type="hidden" name="TongTien" id="hiddenTotal" value="0 VNĐ">
+
+        <button type="submit">Gửi Đơn Hàng</button>
+    </form>
+</div>
+
+<!-- JavaScript để tính toán tổng tiền -->
+<script>
+    function calculateTotal() {
+        let total = 0;
+        
+        // Lấy các input đã được tick chọn
+        const matcha = document.querySelector('input[name="BotMatcha"]:checked');
+        const milk = document.querySelector('input[name="Sua"]:checked');
+        const packaging = document.querySelector('input[name="HinhThuc"]:checked');
+
+        // Cộng dồn giá trị (nếu đã chọn)
+        if (matcha) total += parseInt(matcha.getAttribute('data-price'));
+        if (milk) total += parseInt(milk.getAttribute('data-price'));
+        if (packaging) total += parseInt(packaging.getAttribute('data-price'));
+
+        // Định dạng số tiền sang kiểu Việt Nam (có dấu chấm)
+        const formattedTotal = new Intl.NumberFormat('vi-VN').format(total);
+        
+        // Cập nhật lên giao diện
+        document.getElementById('displayTotal').innerText = formattedTotal;
+        
+        // Cập nhật vào trường ẩn để gửi đi
+        document.getElementById('hiddenTotal').value = formattedTotal + ' VNĐ';
+    }
+
+    // Gắn sự kiện: Bất cứ khi nào khách click vào một ô radio, tự động tính lại tiền
+    document.querySelectorAll('input[type="radio"]').forEach(radio => {
+        radio.addEventListener('change', calculateTotal);
+    });
+</script>
+
+</body>
+</html>
