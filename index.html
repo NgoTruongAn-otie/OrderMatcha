@@ -42,23 +42,26 @@
         button:hover { background-color: #45a049; }
 
         /* TỐI ƯU GIAO DIỆN CHO ĐIỆN THOẠI (RESPONSIVE) */
+        /* TỐI ƯU GIAO DIỆN CHO ĐIỆN THOẠI (RESPONSIVE) */
         @media (max-width: 600px) {
             body {
-                padding: 10px;
+                /* Tăng padding toàn trang để không bị sát mép */
+                padding: 20px; 
             }
             .order-container {
-                padding: 20px 15px;
+                /* Tăng padding trong container để nội dung thoáng hơn */
+                padding: 25px 20px; 
             }
             .form-row {
-                flex-direction: column; /* Chuyển Tên và SĐT thành xếp dọc */
+                flex-direction: column;
                 gap: 15px;
             }
             .options {
                 gap: 10px;
             }
             .options label {
-                width: 100%; /* Giúp các nút chọn trải rộng, dễ bấm trên màn hình cảm ứng */
-                padding: 8px 0;
+                width: 100%;
+                padding: 10px 0; /* Tăng khoảng cách bấm cho nút radio */
             }
         }
     </style>
