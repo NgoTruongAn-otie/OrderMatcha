@@ -21,119 +21,126 @@
             border-radius: 12px; 
             box-shadow: 0 4px 15px rgba(0,0,0,0.1); 
             width: 100%; 
-            max-width: 550px; 
+            max-width: 600px; 
             box-sizing: border-box;
         }
-        h2 { text-align: center; color: var(--primary-color); margin-bottom: 25px; }
+        h2 { text-align: center; color: var(--primary-color); margin-bottom: 5px; }
         
+        .shop-address {
+            text-align: center;
+            color: #666;
+            font-size: 0.95em;
+            margin-top: 0;
+            margin-bottom: 25px;
+        }
+
         .form-row { display: flex; gap: 15px; margin-bottom: 20px; }
         .form-row .form-group { flex: 1; margin-bottom: 0; }
         .form-group { margin-bottom: 20px; }
         
-        .category-title { display: block; font-weight: bold; margin-bottom: 10px; border-bottom: 2px solid #e0e0e0; padding-bottom: 5px; }
+        .category-title { display: block; font-weight: bold; margin-bottom: 10px; padding-bottom: 5px; }
         .options { display: flex; flex-wrap: wrap; gap: 15px; }
+        
+        /* Căn chỉnh mặc định cho các nút radio 1 dòng */
         .options label { cursor: pointer; display: flex; align-items: center; gap: 5px; padding: 5px 0; }
         
+        /* Căn chỉnh riêng cho các mục có dòng miêu tả (2 dòng) */
+        .options label.has-desc { align-items: flex-start; }
+        .options label.has-desc input[type="radio"] { margin-top: 4px; }
+        .option-content { display: flex; flex-direction: column; }
+        .option-desc { font-size: 0.85em; color: #777; font-style: italic; margin-top: 2px; }
+
         .input-text { width: 100%; padding: 12px 10px; border: 1px solid #ccc; border-radius: 5px; box-sizing: border-box; font-family: inherit; font-size: 1em; }
+        
+        ::placeholder { font-size: 0.9em; opacity: 0.8; }
+
+        .shipping-note { display: block; margin-top: 6px; font-size: 0.85em; color: #e65100; font-style: italic; }
         
         .total-section { background-color: #e8f5e9; padding: 15px; border-radius: 8px; text-align: center; font-size: 1.2em; font-weight: bold; color: #2e7d32; margin-bottom: 20px; border: 1px dashed var(--primary-color); }
         
         button { width: 100%; padding: 15px; background-color: var(--primary-color); color: white; border: none; border-radius: 8px; font-size: 1.1em; font-weight: bold; cursor: pointer; transition: 0.3s; }
         button:hover { background-color: #45a049; }
 
-        /* TỐI ƯU GIAO DIỆN CHO ĐIỆN THOẠI (RESPONSIVE) */
-        /* TỐI ƯU GIAO DIỆN CHO ĐIỆN THOẠI (RESPONSIVE) */
         @media (max-width: 600px) {
-            body {
-                /* Tăng padding toàn trang để không bị sát mép */
-                padding: 20px; 
-            }
-            .order-container {
-                /* Tăng padding trong container để nội dung thoáng hơn */
-                padding: 25px 20px; 
-            }
-            .form-row {
-                flex-direction: column;
-                gap: 15px;
-            }
-            .options {
-                gap: 10px;
-            }
-            .options label {
-                width: 100%;
-                padding: 10px 0; /* Tăng khoảng cách bấm cho nút radio */
-            }
+            body { padding: 20px; }
+            .order-container { padding: 25px 20px; }
+            .form-row { flex-direction: column; gap: 15px; }
+            .options { gap: 10px; }
+            .options label { width: 100%; padding: 10px 0; }
         }
     </style>
 </head>
 <body>
 
 <div class="order-container">
-    <h2>🍵 Đặt Matcha Của Bạn 🍵</h2>
-    <form action="https://formspree.io/f/maqrnwdj" method="POST" id="matchaForm">
+    <h2> Đặt Matcha </h2>
+    <p class="shop-address">📍 Chung cư Aurora 277 Bến Bình Đông, Phú Định</p>
+    
+    <form id="matchaForm">
         
         <!-- Nhóm Tên và Số điện thoại -->
         <div class="form-row">
             <div class="form-group">
-                <label class="category-title">Tên / Số bàn:</label>
-                <input type="text" name="KhachHang" class="input-text" placeholder="Nhập tên..." required>
+                <label class="category-title">Tên:</label>
+                <input type="text" id="customerName" class="input-text" placeholder="Nhập tên..." required>
             </div>
             <div class="form-group">
                 <label class="category-title">Số điện thoại:</label>
-                <input type="tel" name="SoDienThoai" class="input-text" placeholder="Nhập số..." required>
+                <input type="tel" id="customerPhone" class="input-text" placeholder="Nhập số..." required>
+            </div>
+        </div>
+
+        <!-- Phần nhập địa chỉ -->
+        <div class="form-group">
+            <label class="category-title">Địa chỉ nhận hàng:</label>
+            <input type="text" id="customerAddress" class="input-text" placeholder="Nhập địa chỉ giao hàng..." required>
+            <span class="shipping-note">* Miễn phí ship trong bán kính 4km</span>
+        </div>
+
+        <!-- Món Cố Định Đã Thêm Miêu Tả -->
+        <div class="form-group">
+            <label class="category-title">Chọn món:</label>
+            <div class="options">
+                <label class="has-desc">
+                    <input type="radio" name="Mon" value="Matcha Latte (27k)" data-price="27000" required> 
+                    <div class="option-content">
+                        <span>Matcha Latte (27k)</span>
+                        <span class="option-desc">Béo vừa</span>
+                    </div>
+                </label>
+                <label class="has-desc">
+                    <input type="radio" name="Mon" value="Coldwhisk Matcha (32k)" data-price="32000"> 
+                    <div class="option-content">
+                        <span>Coldwhisk Matcha (32k)</span>
+                        <span class="option-desc">Béo nhiều</span>
+                    </div>
+                </label>
+                <label class="has-desc">
+                    <input type="radio" name="Mon" value="Matcha Earl Grey (27k)" data-price="27000"> 
+                    <div class="option-content">
+                        <span>Matcha Earl Grey (27k)</span>
+                        <span class="option-desc">Ít béo, đậm vị trà</span>
+                    </div>
+                </label>
+            </div>
+        </div>
+
+        <!-- Các Tùy Chọn Thêm -->
+        <div class="form-group">
+            <label class="category-title">Đổi loại sữa (Tùy chọn):</label>
+            <div class="options">
+                <label><input type="radio" name="Sua" value="Tiêu chuẩn" data-price="0" checked> Tiêu chuẩn (0đ)</label>
+                <label><input type="radio" name="Sua" value="Sữa Oatside (+3k)" data-price="3000"> Sữa Oatside (+3k)</label>
+                <label><input type="radio" name="Sua" value="Sữa Meji (+4k)" data-price="4000"> Sữa Meji (+4k)</label>
             </div>
         </div>
 
         <div class="form-group">
-            <label class="category-title">Bột matcha:</label>
+            <label class="category-title">Đổi loại bột (Tùy chọn):</label>
             <div class="options">
-                <label><input type="radio" name="BotMatcha" value="Haru (+10k)" data-price="10000" required> Haru (+10k)</label>
-                <label><input type="radio" name="BotMatcha" value="Matcha Đài (+5k)" data-price="5000"> Matcha Đài (+5k)</label>
-                <label><input type="radio" name="BotMatcha" value="MK4 (+20k)" data-price="20000"> MK4 (+20k)</label>
-            </div>
-        </div>
-
-        <div class="form-group">
-            <label class="category-title">Sữa:</label>
-            <div class="options">
-                <label><input type="radio" name="Sua" value="Oatside (+15k)" data-price="15000" required> Oatside (+15k)</label>
-                <label><input type="radio" name="Sua" value="Meji (+10k)" data-price="10000"> Meji (+10k)</label>
-                <label><input type="radio" name="Sua" value="Long Thành (+7k)" data-price="7000"> Long Thành (+7k)</label>
-            </div>
-        </div>
-
-        <div class="form-group">
-            <label class="category-title">Độ béo:</label>
-            <div class="options">
-                <label><input type="radio" name="DoBeo" value="Béo" required> Béo</label>
-                <label><input type="radio" name="DoBeo" value="Béo vừa"> Béo vừa</label>
-                <label><input type="radio" name="DoBeo" value="Béo ít"> Béo ít</label>
-            </div>
-        </div>
-
-        <div class="form-group">
-            <label class="category-title">Độ ngọt:</label>
-            <div class="options">
-                <label><input type="radio" name="DoNgot" value="Ngọt" required> Ngọt</label>
-                <label><input type="radio" name="DoNgot" value="Ngọt vừa"> Ngọt vừa</label>
-                <label><input type="radio" name="DoNgot" value="Ngọt ít"> Ngọt ít</label>
-            </div>
-        </div>
-
-        <div class="form-group">
-            <label class="category-title">Đá:</label>
-            <div class="options">
-                <label><input type="radio" name="Da" value="Đá nhiều" required> Đá nhiều</label>
-                <label><input type="radio" name="Da" value="Đá ít"> Đá ít</label>
-                <label><input type="radio" name="Da" value="Không đá"> Không đá</label>
-            </div>
-        </div>
-
-        <div class="form-group">
-            <label class="category-title">Hình thức (Đóng gói):</label>
-            <div class="options">
-                <label><input type="radio" name="HinhThuc" value="Dùng tại bàn" data-price="0" required> Dùng tại bàn</label>
-                <label><input type="radio" name="HinhThuc" value="Mang về (+4k)" data-price="4000"> Mang về (Đóng gói +4k)</label>
+                <label><input type="radio" name="BotMatcha" value="Tiêu chuẩn" data-price="0" checked> Tiêu chuẩn (0đ)</label>
+                <label><input type="radio" name="BotMatcha" value="Matcha Haru (+5k)" data-price="5000"> Matcha Haru (+5k)</label>
+                <label><input type="radio" name="BotMatcha" value="Matcha MH3 (+7k)" data-price="7000"> Matcha MH3 (+7k)</label>
             </div>
         </div>
 
@@ -141,42 +148,92 @@
         <div class="total-section">
             Tổng cộng: <span id="displayTotal">0</span> VNĐ
         </div>
-        
-        <!-- Trường ẩn để gửi Tổng tiền về Email Formspree -->
-        <input type="hidden" name="TongTien" id="hiddenTotal" value="0 VNĐ">
 
-        <button type="submit">Gửi Đơn Hàng</button>
+        <button type="submit" id="submitBtn">Gửi đơn hàng</button>
     </form>
 </div>
 
-<!-- JavaScript để tính toán tổng tiền -->
 <script>
+    // 1. Tự động tính tổng tiền khi thay đổi lựa chọn
     function calculateTotal() {
         let total = 0;
-        
-        // Lấy các input đã được tick chọn
-        const matcha = document.querySelector('input[name="BotMatcha"]:checked');
+        const mon = document.querySelector('input[name="Mon"]:checked');
         const milk = document.querySelector('input[name="Sua"]:checked');
-        const packaging = document.querySelector('input[name="HinhThuc"]:checked');
+        const matcha = document.querySelector('input[name="BotMatcha"]:checked');
 
-        // Cộng dồn giá trị (nếu đã chọn)
-        if (matcha) total += parseInt(matcha.getAttribute('data-price'));
+        if (mon) total += parseInt(mon.getAttribute('data-price'));
         if (milk) total += parseInt(milk.getAttribute('data-price'));
-        if (packaging) total += parseInt(packaging.getAttribute('data-price'));
+        if (matcha) total += parseInt(matcha.getAttribute('data-price'));
 
-        // Định dạng số tiền sang kiểu Việt Nam (có dấu chấm)
         const formattedTotal = new Intl.NumberFormat('vi-VN').format(total);
-        
-        // Cập nhật lên giao diện
         document.getElementById('displayTotal').innerText = formattedTotal;
-        
-        // Cập nhật vào trường ẩn để gửi đi
-        document.getElementById('hiddenTotal').value = formattedTotal + ' VNĐ';
+        return formattedTotal + ' VNĐ';
     }
 
-    // Gắn sự kiện: Bất cứ khi nào khách click vào một ô radio, tự động tính lại tiền
     document.querySelectorAll('input[type="radio"]').forEach(radio => {
         radio.addEventListener('change', calculateTotal);
+    });
+
+    // 2. Xử lý sự kiện gửi đơn thẳng về Telegram
+    document.getElementById('matchaForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        const customer = document.getElementById('customerName').value;
+        const phone = document.getElementById('customerPhone').value;
+        const address = document.getElementById('customerAddress').value; 
+        const mon = document.querySelector('input[name="Mon"]:checked').value;
+        const milk = document.querySelector('input[name="Sua"]:checked').value;
+        const matcha = document.querySelector('input[name="BotMatcha"]:checked').value;
+        const total = calculateTotal();
+        const timestamp = new Date().toLocaleString('vi-VN');
+
+        // Nội dung tin nhắn gửi về Telegram
+        const message = `
+🍵 CÓ ĐƠN MATCHA MỚI 🍵
+👤 Khách: ${customer}
+📞 SĐT: ${phone}
+📍 Địa chỉ: ${address}
+🥤 Món: ${mon}
+🥛 Sữa: ${milk}
+🌿 Bột: ${matcha}
+💰 Tổng tiền: ${total}
+🕒 Thời gian: ${timestamp}
+        `.trim();
+
+        // Token và Chat ID đã được giữ nguyên
+        const BOT_TOKEN = '8722427879:AAH83E8USkhf9g3uhxZtZzZJZqjYCUgBpCM';
+        const CHAT_ID = '1661242458';
+        const telegramUrl = `https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`;
+
+        const submitBtn = document.getElementById('submitBtn');
+        submitBtn.innerText = "Đang gửi đơn...";
+        submitBtn.disabled = true;
+
+        fetch(telegramUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                chat_id: CHAT_ID,
+                text: message
+            })
+        })
+        .then(response => {
+            if(response.ok) {
+                alert("✅ Gửi đơn hàng thành công!");
+                document.getElementById('matchaForm').reset();
+                calculateTotal(); 
+            } else {
+                alert("❌ Gửi đơn thất bại. Kiểm tra lại Bot Token hoặc Chat ID.");
+            }
+        })
+        .catch(error => {
+            console.error("Lỗi:", error);
+            alert("❌ Lỗi kết nối mạng.");
+        })
+        .finally(() => {
+            submitBtn.innerText = "Gửi đơn hàng";
+            submitBtn.disabled = false;
+        });
     });
 </script>
 
